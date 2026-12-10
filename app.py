@@ -1,27 +1,18 @@
-# ============================================================
-# app.py — Developer 3: Streamlit UI & integration
-#
-# Instalare dependințe:
-#   pip install streamlit requests pandas plotly
-#
-# Rulare:
-#   streamlit run app.py
-# ============================================================
 
 import streamlit as st
 
 from weather_api import get_coordinates, get_weather, describe_weather
 from charts import plot_temperature_forecast, plot_rain_probability, clothing_tip
 
-# ── Configurare pagină ────────────────────────────────────────────────────────
+# Configurare pagină 
 
 st.set_page_config(
-    page_title="Meteo 🌤️",
+    page_title="Meteo ",
     page_icon="🌤️",
     layout="wide",
 )
 
-# ── Sidebar ───────────────────────────────────────────────────────────────────
+# Sidebar 
 
 with st.sidebar:
     st.title("🌤️ Aplicație Meteo")
@@ -45,10 +36,9 @@ with st.sidebar:
     search = st.button("🔍 Caută", use_container_width=True, type="primary")
 
     st.divider()
-    st.caption("Date furnizate de [Open-Meteo](https://open-meteo.com/) • Fără cheie API")
+    st.caption("Date furnizate de [Open-Meteo](https://open-meteo.com/)")
 
-# ── Conținut principal ────────────────────────────────────────────────────────
-
+# Conținut principal 
 if not search:
     # Ecran de bun venit
     st.title("🌤️ Bine ai venit!")
@@ -67,27 +57,27 @@ if not search:
         st.metric("💨 Vânt", "—")
 
 else:
-    # ── Căutare și afișare rezultate ──────────────────────────────────────────
+    # Căutare și afișare rezultate 
     try:
-        # 1. Geocodare
+        # Geocodare 
         with st.spinner(f"Se cauta coordonatele pentru '{city}'..."):
             location = get_coordinates(city)
 
-        # 2. Date meteo
+        # Date meteo
         with st.spinner("Se preiau datele meteo..."):
             weather = get_weather(location["lat"], location["lon"], days)
 
         current = weather["current"]
         daily   = weather["daily"]
 
-        # 3. Descriere cod WMO
+        # Descriere cod WMO
         weather_desc = describe_weather(current["weather_code"])
 
-        # ── Header ────────────────────────────────────────────────────────────
+        # Header 
         st.title(f"📍 {location['name']}, {location['country']}")
         st.subheader(weather_desc)
 
-        # ── 4 carduri metrice ─────────────────────────────────────────────────
+        # carduri metrice 
         col1, col2, col3, col4 = st.columns(4)
 
         with col1:
@@ -113,7 +103,7 @@ else:
                 value=f"{current['wind_speed']:.1f} km/h",
             )
 
-        # ── Banner recomandare îmbrăcăminte ───────────────────────────────────
+        # Banner recomandare îmbrăcăminte 
         rain_today = (
             daily["rain_probability"].iloc[0]
             if not daily["rain_probability"].empty
@@ -130,18 +120,19 @@ else:
 
         st.divider()
 
-        # ── Grafice pe 2 coloane ──────────────────────────────────────────────
+        # Grafice pe 2 coloane 
         gc1, gc2 = st.columns(2)
 
         with gc1:
             fig_temp = plot_temperature_forecast(daily)
+            fig_temp.update_layout(legend=dict(y=-0.3))
             st.plotly_chart(fig_temp, use_container_width=True)
 
         with gc2:
             fig_rain = plot_rain_probability(daily)
             st.plotly_chart(fig_rain, use_container_width=True)
 
-        # ── Tabel detalii prognoză (bonus) ────────────────────────────────────
+        # Tabel detalii prognoză (bonus) 
         with st.expander("📋 Vezi tabelul complet al prognozei"):
             from charts import _relative_day_labels  # refolosim helper-ul
 
@@ -152,7 +143,9 @@ else:
                 "temp_max":         "Max (°C)",
                 "temp_min":         "Min (°C)",
                 "rain_probability": "Ploaie (%)",
+                "uv_index":         "UV Max",
             })
+            #Bifare
             st.dataframe(
                 display_df,
                 use_container_width=True,
