@@ -2,7 +2,7 @@ import pandas as pd
 import plotly.graph_objects as go
 
 def relative_day_labels(dates: pd.Series) -> list[str]:
-    # convertește datele ISO care sunt transmise prin index în etichete de zile relative
+    # convertește datele calendaristice care sunt transmise prin index în etichete de zile relative
     labels = []
     for i in range(len(dates)):
         if i == 0:
