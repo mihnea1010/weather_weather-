@@ -1,28 +1,28 @@
-# 🌤️ Aplicație Meteo — Python + Streamlit
+# Aplicație Meteo — Python + Streamlit
 
-Aplicație web meteo care afișează vremea curentă și prognoza pentru orice oraș din lume, folosind API-ul gratuit [Open-Meteo](https://open-meteo.com/) (fără cheie API).
+Aplicație web meteo care afișează vremea curentă și prognoza pentru orice oraș din lume, folosind API-ul gratuit [Open-Meteo](https://open-meteo.com/)
 
 ---
 
-## 📁 Structura proiectului
+## Structura proiectului
 
 ```
 weather_weather/
-├── weather_api.py      # API calls, geocodare, coduri WMO (Developer 1)
-├── charts.py           # Grafice Plotly, recomandări vestimentare (Developer 2)
-├── app.py              # Interfața Streamlit (Developer 3)
-└── requirements.txt    # Dependințe Python
+├── weather_api.py     
+├── charts.py           
+├── app.py              
+└── requirements.txt    
 ```
 
 ---
 
-## ⚙️ Instalare
+## Instalare
 
 ### 1. Clonează repository-ul
 
 ```bash
-git clone https://github.com/<username>/weather_weather.git
-cd weather_weather
+git clone https://github.com/mihnea1010/weather_weather-.git
+cd weather_weather-
 ```
 
 ### 2. (Opțional) Creează un mediu virtual
@@ -33,7 +33,7 @@ source venv/bin/activate        # Linux / macOS
 venv\Scripts\activate           # Windows
 ```
 
-### 3. Instalează dependințele
+### 3. Instalează dependente
 
 ```bash
 pip install -r requirements.txt
@@ -47,7 +47,7 @@ pip install streamlit requests pandas plotly
 
 ---
 
-## 🚀 Rulare
+## Rulare
 
 ```bash
 streamlit run app.py
@@ -61,7 +61,7 @@ http://localhost:8501
 
 ---
 
-## 🖥️ Cum se folosește aplicația
+## Cum se folosește aplicația
 
 1. **Introdu un oraș** în câmpul de text din bara laterală stângă (implicit: *București*)
 2. **Alege numărul de zile** pentru prognoză cu slider-ul (3–14 zile, implicit 7)
@@ -86,7 +86,7 @@ http://localhost:8501
 
 ---
 
-## 📦 Dependințe
+## Dependences
 
 | Librărie | Versiune minimă | Utilizare |
 |---|---|---|
@@ -97,19 +97,8 @@ http://localhost:8501
 
 ---
 
-## 🌐 API folosit
+## API folosit
 
 - **Geocoding:** `https://geocoding-api.open-meteo.com/v1/search`
 - **Prognoză meteo:** `https://api.open-meteo.com/v1/forecast`
 
-Nu este necesară nicio cheie API. Serviciul este gratuit și open-source.
-
----
-
-## 👥 Echipa
-
-| Developer | Fișier | Responsabilitate |
-|---|---|---|
-| Developer 1 | `weather_api.py` | Geocodare, fetch date meteo, traducere coduri WMO |
-| Developer 2 | `charts.py` | Grafice Plotly, logică recomandări vestimentare |
-| Developer 3 | `app.py` | Layout Streamlit, integrare, error handling |
