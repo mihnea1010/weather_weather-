@@ -143,6 +143,7 @@ else:
                 "temp_max":         "Max (°C)",
                 "temp_min":         "Min (°C)",
                 "rain_probability": "Ploaie (%)",
+                "uv_index":         "UV Max",
             })
             #Bifare
             st.dataframe(
