@@ -1,22 +1,8 @@
-# ============================================================
-# charts.py — Developer 2: Plotly charts & clothing recommendations
-# pip install pandas plotly
-# ============================================================
-
 import pandas as pd
 import plotly.graph_objects as go
 
-
-# ── Helpers ──────────────────────────────────────────────────────────────────
-
-def _relative_day_labels(dates: pd.Series) -> list[str]:
-    """
-    Convertește o serie de date ISO în etichete de zile relative:
-      index 0 → "Azi"
-      index 1 → "Mâine"
-      index 2 → "Poimâine"
-      index 3+ → "+N zile"
-    """
+def relative_day_labels(dates: pd.Series) -> list[str]:
+    # convertește datele calendaristice care sunt transmise prin index în etichete de zile relative
     labels = []
     for i in range(len(dates)):
         if i == 0:
@@ -29,9 +15,8 @@ def _relative_day_labels(dates: pd.Series) -> list[str]:
             labels.append(f"+{i} zile")
     return labels
 
-
-def _base_layout(title: str) -> dict:
-    """Layout comun pentru toate graficele."""
+def base_layout(title: str) -> dict:
+    #Layout comun pentru toate graficele
     return dict(
         title=dict(text=title, font=dict(size=18)),
         plot_bgcolor="rgba(0,0,0,0)",
@@ -41,20 +26,11 @@ def _base_layout(title: str) -> dict:
         hovermode="x unified",
     )
 
-
-# ── Grafice ───────────────────────────────────────────────────────────────────
+# grafice
 
 def plot_temperature_forecast(daily_data: pd.DataFrame) -> go.Figure:
-    """
-    Grafic de linii Plotly cu temperatura maximă și minimă pe zile.
-
-    Args:
-        daily_data: DataFrame cu coloanele time, temp_max, temp_min
-
-    Returns:
-        plotly.graph_objects.Figure
-    """
-    labels = _relative_day_labels(daily_data["time"])
+    #grafic de linii plotly cu temperatura maximă și minimă pe zile
+    labels = relative_day_labels(daily_data["time"])
 
     fig = go.Figure()
 
@@ -78,7 +54,7 @@ def plot_temperature_forecast(daily_data: pd.DataFrame) -> go.Figure:
         hovertemplate="%{y:.1f}°C<extra>Minim</extra>",
     ))
 
-    layout = _base_layout("🌡️ Prognoză temperaturi")
+    layout = base_layout("🌡️ Prognoză temperaturi")
     layout.update(
         yaxis=dict(title="Temperatură (°C)", gridcolor="rgba(128,128,128,0.2)"),
         xaxis=dict(title="Ziua", gridcolor="rgba(128,128,128,0.2)"),
@@ -90,18 +66,11 @@ def plot_temperature_forecast(daily_data: pd.DataFrame) -> go.Figure:
 
 
 def plot_rain_probability(daily_data: pd.DataFrame) -> go.Figure:
-    """
-    Grafic cu bare Plotly pentru șansele maxime de precipitații (%).
+    #grafic cu bare Plotly pentru șansele maxime de precipitații %
 
-    Args:
-        daily_data: DataFrame cu coloanele time, rain_probability
+    labels = relative_day_labels(daily_data["time"])
 
-    Returns:
-        plotly.graph_objects.Figure
-    """
-    labels = _relative_day_labels(daily_data["time"])
-
-    # Colorează barele: verde < 30%, galben 30-60%, albastru > 60%
+    #colorează barele: verde < 30%, galben 30-60%, albastru > 60%
     colors = []
     for val in daily_data["rain_probability"]:
         if val is None or pd.isna(val):
@@ -123,7 +92,7 @@ def plot_rain_probability(daily_data: pd.DataFrame) -> go.Figure:
         hovertemplate="%{y:.0f}%<extra>Precipitații</extra>",
     ))
 
-    # Linie de referință la 50%
+    # linie de referință la 50%
     fig.add_hline(
         y=50,
         line_dash="dash",
@@ -133,7 +102,7 @@ def plot_rain_probability(daily_data: pd.DataFrame) -> go.Figure:
         annotation_font=dict(size=11, color="rgba(220,80,80,0.9)"),
     )
 
-    layout = _base_layout("🌧️ Șanse precipitații (%)")
+    layout = base_layout("🌧️ Șanse precipitații (%)")
     layout.update(
         yaxis=dict(
             title="Probabilitate (%)",
@@ -148,7 +117,7 @@ def plot_rain_probability(daily_data: pd.DataFrame) -> go.Figure:
     return fig
 
 
-# ── Recomandare îmbrăcăminte ─────────────────────────────────────────────────
+# recomandare îmbrăcăminte
 
 def clothing_tip(temp: float, rain_chance: float, wind: float = 0.0) -> str:
     """
@@ -162,7 +131,7 @@ def clothing_tip(temp: float, rain_chance: float, wind: float = 0.0) -> str:
     Returns:
         String cu recomandarea completă
     """
-    # Nivelul termic
+    # nivelul termic
     if temp < -10:
         tip = (
             "🥶 Ger extrem! Îmbracă-te în straturi groase: lenjerie termică, "
@@ -199,11 +168,9 @@ def clothing_tip(temp: float, rain_chance: float, wind: float = 0.0) -> str:
             "Hidratează-te frecvent și evită expunerea la soare în orele de vârf."
         )
 
-    # Vânt puternic
     if wind >= 40:
         tip += " 💨 Vânt puternic — evită hainele largi sau ușoare care se prind în vânt."
 
-    # Umbrelă
     if rain_chance >= 50:
         tip += " ☂️ Nu uita umbrela — șansele de ploaie sunt semnificative!"
 
