@@ -120,17 +120,7 @@ def plot_rain_probability(daily_data: pd.DataFrame) -> go.Figure:
 # recomandare îmbrăcăminte
 
 def clothing_tip(temp: float, rain_chance: float, wind: float = 0.0) -> str:
-    """
-    Returnează o recomandare detaliată de îmbrăcăminte în română.
 
-    Args:
-        temp:        temperatura curentă în °C
-        rain_chance: șansa de precipitații (0–100)
-        wind:        viteza vântului în km/h (opțional, implicit 0)
-
-    Returns:
-        String cu recomandarea completă
-    """
     # nivelul termic
     if temp < -10:
         tip = (
