@@ -1,7 +1,6 @@
-# ============================================================
-# weather_api.py — Developer 1: API calls, data fetching, WMO codes
+
 # pip install requests pandas
-# ============================================================
+
 
 import requests
 import pandas as pd
@@ -12,14 +11,14 @@ FORECAST_URL  = "https://api.open-meteo.com/v1/forecast"
 
 def get_coordinates(city: str) -> dict:
     """
-    Caută coordonatele unui oraș prin Geocoding API (Open-Meteo).
+    cauta coord unui oras cu open meteo
 
-    Returns:
+    return:
         dict cu cheile: name, country, lat, lon
 
-    Raises:
-        ValueError: dacă orașul nu a fost găsit
-        ConnectionError: dacă apelul HTTP eșuează
+    raises:
+        ValueError: daca orasul nu a fost gasit
+        ConnectionError: daca http esueaza
     """
     try:
         response = requests.get(
@@ -50,15 +49,15 @@ def get_coordinates(city: str) -> dict:
 
 def get_weather(lat: float, lon: float, days: int = 7) -> dict:
     """
-    Preia vremea curentă și prognoza zilnică pentru coordonatele date.
+    preia vremea si prognoza pt coord date
 
-    Returns:
+    return:
         dict cu:
             "current"  → dict cu valorile meteo curente
-            "daily"    → pd.DataFrame cu prognoza zilnică
+            "daily"    → pd.DataFrame cu prognoza zilnica
 
-    Raises:
-        ConnectionError: dacă apelul HTTP eșuează
+    raises:
+        ConnectionError: dacă http esueaza
     """
     params = {
         "latitude":      lat,
@@ -74,9 +73,10 @@ def get_weather(lat: float, lon: float, days: int = 7) -> dict:
             "temperature_2m_max",
             "temperature_2m_min",
             "precipitation_probability_max",
+            "uv_index_max",
         ]),
         "forecast_days": days,
-        "timezone":      "auto",
+        "timezone":      "auto", #detecteaza automat fusul orar
     }
 
     try:
@@ -104,6 +104,7 @@ def get_weather(lat: float, lon: float, days: int = 7) -> dict:
         "temp_max":         daily_raw["temperature_2m_max"],
         "temp_min":         daily_raw["temperature_2m_min"],
         "rain_probability": daily_raw["precipitation_probability_max"],
+        "uv_index":         daily_raw["uv_index_max"],
     })
 
     return {"current": current, "daily": daily}
@@ -111,9 +112,7 @@ def get_weather(lat: float, lon: float, days: int = 7) -> dict:
 
 def describe_weather(code: int) -> str:
     """
-    Traduce un cod WMO în descriere scurtă în română cu emoji.
-
-    WMO Weather Interpretation Codes:
+    traduce un cod wmo (world meteorological organization) in descriere de vreme
     https://open-meteo.com/en/docs#weathervariables
     """
     descriptions = {
