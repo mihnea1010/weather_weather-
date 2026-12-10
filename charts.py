@@ -1,7 +1,7 @@
 import pandas as pd
 import plotly.graph_objects as go
 
-def relative_day_labels(dates: pd.Series) -> list[str]:
+def _relative_day_labels(dates: pd.Series) -> list[str]:
     # convertește datele calendaristice care sunt transmise prin index în etichete de zile relative
     labels = []
     for i in range(len(dates)):
@@ -30,7 +30,7 @@ def base_layout(title: str) -> dict:
 
 def plot_temperature_forecast(daily_data: pd.DataFrame) -> go.Figure:
     #grafic de linii plotly cu temperatura maximă și minimă pe zile
-    labels = relative_day_labels(daily_data["time"])
+    labels = _relative_day_labels(daily_data["time"])
 
     fig = go.Figure()
 
