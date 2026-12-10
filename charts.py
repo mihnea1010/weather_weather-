@@ -1,13 +1,5 @@
-# ============================================================
-# charts.py — Developer 2: Plotly charts & clothing recommendations
-# pip install pandas plotly
-# ============================================================
-
 import pandas as pd
 import plotly.graph_objects as go
-
-
-# ── Helpers ──────────────────────────────────────────────────────────────────
 
 def _relative_day_labels(dates: pd.Series) -> list[str]:
     """
@@ -30,7 +22,7 @@ def _relative_day_labels(dates: pd.Series) -> list[str]:
     return labels
 
 
-def _base_layout(title: str) -> dict:
+def base_layout(title: str) -> dict:
     """Layout comun pentru toate graficele."""
     return dict(
         title=dict(text=title, font=dict(size=18)),
@@ -42,17 +34,12 @@ def _base_layout(title: str) -> dict:
     )
 
 
-# ── Grafice ───────────────────────────────────────────────────────────────────
+# ── Grafice ───
 
 def plot_temperature_forecast(daily_data: pd.DataFrame) -> go.Figure:
     """
     Grafic de linii Plotly cu temperatura maximă și minimă pe zile.
 
-    Args:
-        daily_data: DataFrame cu coloanele time, temp_max, temp_min
-
-    Returns:
-        plotly.graph_objects.Figure
     """
     labels = _relative_day_labels(daily_data["time"])
 
@@ -78,7 +65,7 @@ def plot_temperature_forecast(daily_data: pd.DataFrame) -> go.Figure:
         hovertemplate="%{y:.1f}°C<extra>Minim</extra>",
     ))
 
-    layout = _base_layout("🌡️ Prognoză temperaturi")
+    layout = base_layout("🌡️ Prognoză temperaturi")
     layout.update(
         yaxis=dict(title="Temperatură (°C)", gridcolor="rgba(128,128,128,0.2)"),
         xaxis=dict(title="Ziua", gridcolor="rgba(128,128,128,0.2)"),
@@ -93,11 +80,6 @@ def plot_rain_probability(daily_data: pd.DataFrame) -> go.Figure:
     """
     Grafic cu bare Plotly pentru șansele maxime de precipitații (%).
 
-    Args:
-        daily_data: DataFrame cu coloanele time, rain_probability
-
-    Returns:
-        plotly.graph_objects.Figure
     """
     labels = _relative_day_labels(daily_data["time"])
 
@@ -133,7 +115,7 @@ def plot_rain_probability(daily_data: pd.DataFrame) -> go.Figure:
         annotation_font=dict(size=11, color="rgba(220,80,80,0.9)"),
     )
 
-    layout = _base_layout("🌧️ Șanse precipitații (%)")
+    layout = base_layout("🌧️ Șanse precipitații (%)")
     layout.update(
         yaxis=dict(
             title="Probabilitate (%)",
@@ -148,7 +130,7 @@ def plot_rain_probability(daily_data: pd.DataFrame) -> go.Figure:
     return fig
 
 
-# ── Recomandare îmbrăcăminte ─────────────────────────────────────────────────
+# ── Recomandare îmbrăcăminte ───
 
 def clothing_tip(temp: float, rain_chance: float, wind: float = 0.0) -> str:
     """
@@ -199,11 +181,9 @@ def clothing_tip(temp: float, rain_chance: float, wind: float = 0.0) -> str:
             "Hidratează-te frecvent și evită expunerea la soare în orele de vârf."
         )
 
-    # Vânt puternic
     if wind >= 40:
         tip += " 💨 Vânt puternic — evită hainele largi sau ușoare care se prind în vânt."
 
-    # Umbrelă
     if rain_chance >= 50:
         tip += " ☂️ Nu uita umbrela — șansele de ploaie sunt semnificative!"
 
