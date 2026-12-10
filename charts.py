@@ -68,7 +68,7 @@ def plot_temperature_forecast(daily_data: pd.DataFrame) -> go.Figure:
 def plot_rain_probability(daily_data: pd.DataFrame) -> go.Figure:
     #grafic cu bare Plotly pentru șansele maxime de precipitații %
 
-    labels = relative_day_labels(daily_data["time"])
+    labels = _relative_day_labels(daily_data["time"])
 
     #colorează barele: verde < 30%, galben 30-60%, albastru > 60%
     colors = []
