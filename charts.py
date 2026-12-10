@@ -1,14 +1,8 @@
 import pandas as pd
 import plotly.graph_objects as go
 
-def _relative_day_labels(dates: pd.Series) -> list[str]:
-    """
-    Convertește o serie de date ISO în etichete de zile relative:
-      index 0 → "Azi"
-      index 1 → "Mâine"
-      index 2 → "Poimâine"
-      index 3+ → "+N zile"
-    """
+def relative_day_labels(dates: pd.Series) -> list[str]:
+    # convertește datele ISO care sunt transmise prin index în etichete de zile relative
     labels = []
     for i in range(len(dates)):
         if i == 0:
@@ -21,9 +15,8 @@ def _relative_day_labels(dates: pd.Series) -> list[str]:
             labels.append(f"+{i} zile")
     return labels
 
-
 def base_layout(title: str) -> dict:
-    """Layout comun pentru toate graficele."""
+    #Layout comun pentru toate graficele
     return dict(
         title=dict(text=title, font=dict(size=18)),
         plot_bgcolor="rgba(0,0,0,0)",
@@ -33,15 +26,11 @@ def base_layout(title: str) -> dict:
         hovermode="x unified",
     )
 
-
-# ── Grafice ───
+# grafice
 
 def plot_temperature_forecast(daily_data: pd.DataFrame) -> go.Figure:
-    """
-    Grafic de linii Plotly cu temperatura maximă și minimă pe zile.
-
-    """
-    labels = _relative_day_labels(daily_data["time"])
+    #grafic de linii plotly cu temperatura maximă și minimă pe zile
+    labels = relative_day_labels(daily_data["time"])
 
     fig = go.Figure()
 
@@ -77,13 +66,11 @@ def plot_temperature_forecast(daily_data: pd.DataFrame) -> go.Figure:
 
 
 def plot_rain_probability(daily_data: pd.DataFrame) -> go.Figure:
-    """
-    Grafic cu bare Plotly pentru șansele maxime de precipitații (%).
+    #grafic cu bare Plotly pentru șansele maxime de precipitații %
 
-    """
-    labels = _relative_day_labels(daily_data["time"])
+    labels = relative_day_labels(daily_data["time"])
 
-    # Colorează barele: verde < 30%, galben 30-60%, albastru > 60%
+    #colorează barele: verde < 30%, galben 30-60%, albastru > 60%
     colors = []
     for val in daily_data["rain_probability"]:
         if val is None or pd.isna(val):
@@ -105,7 +92,7 @@ def plot_rain_probability(daily_data: pd.DataFrame) -> go.Figure:
         hovertemplate="%{y:.0f}%<extra>Precipitații</extra>",
     ))
 
-    # Linie de referință la 50%
+    # linie de referință la 50%
     fig.add_hline(
         y=50,
         line_dash="dash",
@@ -130,7 +117,7 @@ def plot_rain_probability(daily_data: pd.DataFrame) -> go.Figure:
     return fig
 
 
-# ── Recomandare îmbrăcăminte ───
+# recomandare îmbrăcăminte
 
 def clothing_tip(temp: float, rain_chance: float, wind: float = 0.0) -> str:
     """
@@ -144,7 +131,7 @@ def clothing_tip(temp: float, rain_chance: float, wind: float = 0.0) -> str:
     Returns:
         String cu recomandarea completă
     """
-    # Nivelul termic
+    # nivelul termic
     if temp < -10:
         tip = (
             "🥶 Ger extrem! Îmbracă-te în straturi groase: lenjerie termică, "
