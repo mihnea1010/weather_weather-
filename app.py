@@ -12,7 +12,7 @@ st.set_page_config(
     layout="wide",
 )
 
-# Sidebar 
+# Constructie pentru sidebar
 
 with st.sidebar:
     st.title("🌤️ Aplicație Meteo")
@@ -38,7 +38,7 @@ with st.sidebar:
     st.divider()
     st.caption("Date furnizate de [Open-Meteo](https://open-meteo.com/)")
 
-# Conținut principal 
+# Conținut principal al paginii
 if not search:
     # Ecran de bun venit
     st.title("🌤️ Bine ai venit!")
